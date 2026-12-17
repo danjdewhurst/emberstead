@@ -2,6 +2,8 @@
 
 Two scouts, one camp, three nights. Gather supplies, turn a tent into a fortified cabin and protect the camp from six wolf attacks. Each player picks one action per turn. There is no timer.
 
+Emberstead uses [Simwren](https://github.com/danjdewhurst/simwren) for private rooms, seat recovery and saved wins. Two bots play a full match. Simwren replays each turn to check the result.
+
 ![The camp on the first night](docs/night.png)
 
 ## Play
@@ -41,3 +43,7 @@ Run `npm run test:browser` with Playwright Chromium installed or set `CHROME` to
 ## SDK notes
 
 The generated host serves the client entry point. Additional game modules need explicit paths in both host factories. The private lobby uses one persistent profile per browser storage area. Two ordinary tabs share that identity, so use separate profiles for private play. The SDK saves per-player progress. A shared world checkpoint would need its own restore policy.
+
+## Licence
+
+[MIT](LICENSE) © 2026 Daniel Dewhurst. The original Simwren starter notice remains in [SIMWREN-NOTICE](SIMWREN-NOTICE).
