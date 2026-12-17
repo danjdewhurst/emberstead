@@ -1,0 +1,28 @@
+{
+  "name": "emberstead",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "simwren dev --no-overlay",
+    "rooms": "simwren rooms",
+    "deploy": "simwren deploy",
+    "verify": "simwren verify",
+    "check": "simwren check --json",
+    "playtest": "simwren playtest --json",
+    "test": "node --test *.test.ts",
+    "test:browser": "npm run build && node browser.mjs",
+    "start": "simwren rooms"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "playwright-core": "^1.66.0",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "simwren": "^0.1.0"
+  }
+}

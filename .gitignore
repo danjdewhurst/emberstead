@@ -1,0 +1,8 @@
+node_modules/
+dist/
+match.json
+/first.[pP][nN][gG]
+/.screenshots/
+
+.emberstead/
+.env*

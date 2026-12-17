@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Emberstead</title>
+    <link rel="icon" href="data:," />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: dark;
+        --gold: #ffc67c;
+        --cream: #ffefd1;
+        --muted: #b7c7be;
+        --line: #40504e;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(ellipse at top, #243632, #101c20 70%);
+        color: var(--cream);
+        font: 16px/1.4 system-ui;
+        min-height: 100vh;
+      }
+      main {
+        width: min(100% - 32px, 980px);
+        margin: auto;
+        padding: 22px 0 62px;
+      }
+      header,
+      section,
+      footer,
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font: bold clamp(30px, 5vw, 46px) Georgia;
+        letter-spacing: -0.045em;
+      }
+      small,
+      #phase,
+      #day,
+      .label {
+        font: bold 12px monospace;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      header {
+        margin-bottom: 15px;
+      }
+      #phase {
+        color: #c8d8d0;
+        display: block;
+        margin-top: 6px;
+      }
+      .track {
+        text-align: right;
+        margin-left: auto;
+      }
+      button {
+        color: inherit;
+        background: #223335;
+        border: 1px solid #445654;
+        border-radius: 9px;
+        cursor: pointer;
+        padding: 10px 15px;
+        font: 600 14px system-ui;
+        touch-action: manipulation;
+      }
+      button:hover:enabled,
+      button:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+      }
+      button:disabled {
+        cursor: default;
+        color: #98aaa6;
+        border-color: #344341;
+        background: #1b2a2b;
+      }
+      canvas {
+        width: 100%;
+        display: block;
+        image-rendering: pixelated;
+      }
+      figure {
+        margin: 0;
+        overflow: hidden;
+        border-radius: 14px;
+        border: 1px solid #53645b;
+        background: #203434;
+      }
+      section {
+        padding: 13px 20px;
+        background: #19292b;
+        gap: 6px;
+      }
+      .stat {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .stat b {
+        font: bold 18px monospace;
+        color: var(--cream);
+      }
+      .stat:first-child b {
+        color: #ff967d;
+      }
+      .row {
+        margin: 18px 0 13px;
+        flex-wrap: wrap;
+      }
+      h2 {
+        font: bold 25px Georgia;
+      }
+      #log {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      #risk {
+        color: #ffc18e;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      nav button {
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-height: 76px;
+        padding: 12px;
+      }
+      nav strong {
+        font: bold 19px Georgia;
+      }
+      nav span {
+        font: 13px system-ui;
+        color: var(--muted);
+        display: block;
+        margin-top: 4px;
+      }
+      nav svg {
+        flex: none;
+        width: 36px;
+        height: 36px;
+        fill: none;
+        stroke: var(--gold);
+        stroke-width: 1.6;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+      }
+      nav button:disabled svg {
+        stroke: #85958f;
+      }
+      nav button.chosen {
+        background: #314332;
+        border-color: #f3b75d;
+        color: var(--gold);
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 20px;
+        padding-top: 16px;
+        font-size: 14px;
+        flex-wrap: wrap;
+        color: var(--muted);
+      }
+      #you {
+        color: #ffbc84;
+      }
+      #partner {
+        color: #9cdbd3;
+      }
+      dialog {
+        width: min(92%, 470px);
+        border: 1px solid #647467;
+        border-radius: 14px;
+        background: #19292b;
+        color: var(--cream);
+        padding: 26px;
+      }
+      dialog::backdrop {
+        background: #081111c9;
+      }
+      dialog p {
+        margin: 16px 0;
+        color: #d5ded5;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 680px) {
+        main {
+          width: calc(100% - 22px);
+          padding-top: 12px;
+        }
+        header {
+          gap: 7px;
+        }
+        header button {
+          font-size: 12px;
+          padding: 9px;
+        }
+        small,
+        #phase,
+        #day {
+          font-size: 10px;
+          letter-spacing: 0.04em;
+        }
+        section {
+          padding: 10px 5px;
+          justify-content: space-around;
+        }
+        .stat {
+          flex-direction: column;
+          gap: 3px;
+          font-size: 11px;
+        }
+        .stat b {
+          font-size: 14px;
+        }
+        nav {
+          grid-template-columns: 1fr 1fr;
+          gap: 7px;
+        }
+        nav button {
+          padding: 8px;
+          gap: 7px;
+        }
+        nav strong {
+          font-size: 16px;
+        }
+        nav span {
+          font-size: 12px;
+        }
+        nav svg {
+          width: 24px;
+        }
+        .row {
+          margin: 12px 0;
+          gap: 4px;
+        }
+        h2 {
+          font-size: 21px;
+        }
+        footer {
+          margin-top: 14px;
+          gap: 7px;
+          font-size: 12px;
+        }
+      }
+    </style>
+    <script type="importmap">
+      { "imports": { "simwren/client": "/simwren-client.js" } }
+    </script>
+    <script type="module" src="/client.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <small>Three nights in the wild</small>
+          <h1>Emberstead</h1>
+        </div>
+        <div class="track">
+          <div id="day"></div>
+          <div id="phase"></div>
+        </div>
+        <button id="help">Guide</button>
+      </header>
+      <figure>
+        <canvas
+          width="490"
+          height="144"
+          aria-label="Forest camp with two scouts, a shelter site and fire pit"
+        ></canvas>
+        <section id="stock"></section>
+      </figure>
+      <div class="row">
+        <div>
+          <h2 id="status" role="status">Enter camp</h2>
+          <p id="log"></p>
+        </div>
+        <div id="risk"></div>
+      </div>
+      <nav aria-label="Camp actions"></nav>
+      <footer><b id="you"></b><span id="wins"></span><b id="partner"></b></footer>
+      <dialog>
+        <h2>Keep the camp alive</h2>
+        <p>
+          Survive three nights with at least one health. You each choose one job per turn. Once both choices
+          arrive, the camp carries them out together.
+        </p>
+        <p>
+          Each day gives you four turns to prepare. Build a shelter with wood and stone. Stock food and feed
+          the fire before dusk.
+        </p>
+        <p>
+          Each night brings two attacks. Each shelter level blocks one damage. A lit fire spends one charge to
+          block two. Each guard blocks three more.
+        </p>
+        <p>
+          Wolves follow the scent of food. More than four food with no fire adds two to the next attack. The
+          forecast locks when a night turn starts.
+        </p>
+        <p>
+          The camp eats two food per night turn. Each missing ration costs two health. If you both spend the
+          same supplies, shelter takes priority and the spare scout chops wood.
+        </p>
+        <form method="dialog"><button>Back to camp</button></form>
+      </dialog>
+    </main>
+  </body>
+</html>
